@@ -125,7 +125,7 @@ query4k.transaction {
 
 Currently, query4k supports most "basic" types, such as strings, integers, and so on. However, there are some types that either require special imports or libraries, only have partial support, or are not supported at all:
 - `BigDecimal` (fully supported, requires `io.query4k.serializers.BigDecimalSerializer`)
-- `UUID` (only **partially supported*, requires app.softwork:kotlinx-uuid-core dependency, injection-safe inserts do not work)
+- `UUID` (only **partially supported**, requires app.softwork:kotlinx-uuid-core dependency, injection-safe inserts do not work)
 - `LocalDate`, `LocalTime` (fully supported, but requires use of `.toSQLParseable()` extension method on inserts)
 - `LocalDateTime` (only **partially supported**, queries are not supported)
 - Arrays and lists (**unsupported**)

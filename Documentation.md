@@ -5,7 +5,7 @@
 The following features are included in the `Query4k` class:
 - Execute
 - Execute and return auto-generated keys
-- Execute and get auto generated key (experimental)
+- Execute and get auto generated key(s) (experimental)
 - Query
 - Query first
 - Query only
@@ -104,7 +104,7 @@ val firstPerson: Person = query4k.queryFirst<Person>(
     mapOf("name" to "Bob")
 )
 
-val singlePerson: Person = query4k.queryOnly<Person>(
+val singlePerson: Either<QueryOnlyException, Person> = query4k.queryOnly<Person>(
     "SELECT * FROM people WHERE id=:id",
     mapOf("id" to 42L)
 )
@@ -120,4 +120,13 @@ query4k.transaction {
     val people = query<Person>("SELECT * FROM people")
 }
 ```
+
+## Type support
+
+Currently, query4k supports most "basic" types, such as strings, integers, and so on. However, there are some types that either require special imports or libraries, only have partial support, or are not supported at all:
+- `BigDecimal` (fully supported, requires `io.query4k.serializers.BigDecimalSerializer`)
+- `UUID` (only **partially supported*, requires app.softwork:kotlinx-uuid-core dependency, injection-safe inserts do not work)
+- `LocalDate`, `LocalTime` (fully supported, but requires use of `.toSQLParseable()` extension method on inserts)
+- `LocalDateTime` (only **partially supported**, queries are not supported)
+- Arrays and lists (**unsupported**)
 
